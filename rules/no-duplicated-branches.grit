@@ -2,8 +2,30 @@ engine biome(1.0)
 language js(typescript, jsx)
 
 or {
-	`if ($c1) { $body } else if ($c2) { $body }` as $match,
-	`if ($c1) { $body } else if ($c2) { $other } else if ($c3) { $body }` as $match,
+	JsIfStatement(
+		consequent = $body,
+		else_clause = JsElseClause(alternate = JsIfStatement(consequent = $other) as $elseif)
+	) as $if where {
+		$body <: $other,
+		register_diagnostic(
+			span = $elseif,
+			message = "This branch duplicates the implementation of another branch in the same conditional. Combine the branches or change one of them.",
+			severity = "error"
+		)
+	},
+	JsIfStatement(
+		consequent = $body,
+		else_clause = JsElseClause(alternate = JsIfStatement(
+			else_clause = JsElseClause(alternate = JsIfStatement(consequent = $other) as $elseif)
+		))
+	) as $if where {
+		$body <: $other,
+		register_diagnostic(
+			span = $elseif,
+			message = "This branch duplicates the implementation of another branch in the same conditional. Combine the branches or change one of them.",
+			severity = "error"
+		)
+	},
 	`switch ($disc) {
 		case $c1:
 			$body
@@ -11,7 +33,13 @@ or {
 		case $c2:
 			$body
 			break;
-	}` as $match,
+	}` as $match where {
+		register_diagnostic(
+			span = $match,
+			message = "This branch duplicates the implementation of another branch in the same conditional. Combine the branches or change one of them.",
+			severity = "error"
+		)
+	},
 	`switch ($disc) {
 		case $c1:
 			$body
@@ -22,11 +50,11 @@ or {
 		case $c3:
 			$body
 			break;
-	}` as $match
-} where {
-	register_diagnostic(
-		span = $match,
-		message = "This branch duplicates the implementation of another branch in the same conditional. Combine the branches or change one of them.",
-		severity = "error"
-	)
+	}` as $match where {
+		register_diagnostic(
+			span = $match,
+			message = "This branch duplicates the implementation of another branch in the same conditional. Combine the branches or change one of them.",
+			severity = "error"
+		)
+	}
 }
