@@ -28,36 +28,26 @@ or {
 		),
 		$stmt => `return !$cond;`
 	},
-	`{
-		if ($cond) {
-			return true;
-		}
-		return false;
-	}` as $block where {
+	JsIfStatement(
+		test = $cond,
+		consequent = `{ return true; }`
+	) as $stmt where {
+		$stmt <: before `return false;`,
 		register_diagnostic(
-			span = $block,
+			span = $stmt,
 			message = "Return the boolean expression directly instead of wrapping it in if/else.",
-			severity = "error",
-			fix_kind = "safe"
-		),
-		$block => `{
-			return $cond;
-		}`
+			severity = "error"
+		)
 	},
-	`{
-		if ($cond) {
-			return false;
-		}
-		return true;
-	}` as $block where {
+	JsIfStatement(
+		test = $cond,
+		consequent = `{ return false; }`
+	) as $stmt where {
+		$stmt <: before `return true;`,
 		register_diagnostic(
-			span = $block,
+			span = $stmt,
 			message = "Return the negated boolean expression directly instead of wrapping it in if/else.",
-			severity = "error",
-			fix_kind = "safe"
-		),
-		$block => `{
-			return !$cond;
-		}`
+			severity = "error"
+		)
 	}
 }
