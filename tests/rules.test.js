@@ -27,6 +27,16 @@ async function assertClean(rule, code) {
 	);
 }
 
+async function assertReportCount(rule, code, count) {
+	const result = await runRule(rule, code);
+	assert.equal(result.ok, true, result.raw || result.stderr);
+	assert.equal(
+		result.messages.length,
+		count,
+		`expected ${count} diagnostic(s) for ${rule}, got ${JSON.stringify(result.messages)}`,
+	);
+}
+
 test("no-all-duplicated-branches flags identical if/else bodies", async () => {
 	await assertReports(
 		"no-all-duplicated-branches",
@@ -398,5 +408,213 @@ test("no-redundant-jump allows continue in the middle of a loop", async () => {
   }
 }
 `,
+	);
+});
+
+test("no-redundant-jump reports the trailing continue, not an earlier guard continue", async () => {
+	await assertReportCount(
+		"no-redundant-jump",
+		`function f(items) {
+  for (const item of items) {
+    if (skip(item)) {
+      continue;
+    }
+    doSomething(item);
+    continue;
+  }
+}
+`,
+		1,
+	);
+});
+
+test("no-duplicated-branches flags an adjacent duplicate even with a trailing else", async () => {
+	await assertReports(
+		"no-duplicated-branches",
+		`function f(a, b) {
+  if (a) {
+    doX();
+  } else if (b) {
+    doX();
+  } else {
+    doY();
+  }
+}
+`,
+		"duplicates the implementation",
+	);
+});
+
+test("no-identical-conditions flags an adjacent duplicate even with a trailing else", async () => {
+	await assertReports(
+		"no-identical-conditions",
+		`function f(a, b) {
+  if (a) {
+    doX();
+  } else if (a) {
+    doY();
+  } else {
+    doZ();
+  }
+}
+`,
+		"same condition",
+	);
+});
+
+test("no-identical-conditions flags a duplicate that skips one branch", async () => {
+	await assertReports(
+		"no-identical-conditions",
+		`function f(a, b) {
+  if (a) {
+    doX();
+  } else if (b) {
+    doY();
+  } else if (a) {
+    doZ();
+  }
+}
+`,
+		"same condition",
+	);
+});
+
+test("no-identical-conditions allows a chain with no repeated conditions", async () => {
+	await assertClean(
+		"no-identical-conditions",
+		`function f(a, b, c) {
+  if (a) {
+    doX();
+  } else if (b) {
+    doY();
+  } else if (c) {
+    doZ();
+  }
+}
+`,
+	);
+});
+
+test("no-nested-switch does not false-positive on the word 'switch' in a comment", async () => {
+	await assertClean(
+		"no-nested-switch",
+		`function f(a) {
+  switch (a) {
+    case 1:
+      // just a switch of topic, not nested
+      return 1;
+    default:
+      return 0;
+  }
+}
+`,
+	);
+});
+
+test("no-nested-switch still flags a real nested switch", async () => {
+	await assertReports(
+		"no-nested-switch",
+		`function f(a, b) {
+  switch (a) {
+    case 1:
+      switch (b) {
+        case 2:
+          return 1;
+      }
+      break;
+    default:
+      return 0;
+  }
+}
+`,
+		"nest switch",
+	);
+});
+
+test("no-small-switch does not miss a small switch because of the word 'case' in a string", async () => {
+	await assertReports(
+		"no-small-switch",
+		`function f(x) {
+  switch (x) {
+    case 1:
+      log("just in case, log this");
+      break;
+    case 2:
+      log("another case just in case");
+      break;
+  }
+}
+`,
+		"fewer than 3",
+	);
+});
+
+test("no-small-switch allows a switch with 3 or more cases", async () => {
+	await assertClean(
+		"no-small-switch",
+		`function f(x) {
+  switch (x) {
+    case 1:
+      return 1;
+    case 2:
+      return 2;
+    case 3:
+      return 3;
+  }
+}
+`,
+	);
+});
+
+test("prefer-single-boolean-return flags the no-else form", async () => {
+	await assertReports(
+		"prefer-single-boolean-return",
+		`function f(cond) {
+  if (cond) {
+    return true;
+  }
+  return false;
+}
+`,
+		"boolean expression directly",
+	);
+});
+
+test("prefer-single-boolean-return flags the negated no-else form", async () => {
+	await assertReports(
+		"prefer-single-boolean-return",
+		`function f(cond) {
+  if (cond) {
+    return false;
+  }
+  return true;
+}
+`,
+		"negated boolean expression",
+	);
+});
+
+test("prefer-single-boolean-return allows a jump when another statement is in between", async () => {
+	await assertClean(
+		"prefer-single-boolean-return",
+		`function f(cond) {
+  if (cond) {
+    return true;
+  }
+  doSomethingElse();
+  return false;
+}
+`,
+	);
+});
+
+test("no-redundant-boolean flags != and !== comparisons to true/false", async () => {
+	await assertReportCount(
+		"no-redundant-boolean",
+		`function f(a, b, c, d) {
+  return a != true && b !== true && c != false && d !== false;
+}
+`,
+		4,
 	);
 });

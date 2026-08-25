@@ -130,9 +130,11 @@ eslint-plugin-sonarjs 2.x が公開している SonarJS 全ルール（セキュ
 
 - ルールオプションはありません。Biome の GritQL プラグインは `biome.json` からオプションを受け取れません。
 - `no-duplicated-branches` の「1 行だけの分岐は無視」例外は未実装で、本家より厳しくなることがあります。
-- `no-redundant-jump` はループ末尾の冗長な `continue` に限定しています。
-- `prefer-immediate-return` は `function` 宣言で `const` してすぐ `return` する形だけを検出します。
-- `no-small-switch` / `no-nested-switch` はソーステキスト上の `case` / `switch` の出現回数を使うため、コメント内の単語で誤検知することがあります。
+- `no-duplicated-branches` / `no-identical-conditions` は if/else-if 連鎖内の「隣接する 2 分岐」と「1 つ飛ばした 2 分岐」の重複を AST ベースで検出します（末尾に `else` が付いていても検出できます）。4 分岐以上離れた組み合わせは検出しません。
+- `no-redundant-jump` はループ末尾の冗長な `continue` に限定しています。ループ内に複数の `continue` がある場合、末尾側のものだけを対象にします。
+- `prefer-immediate-return` は `function` 宣言で `const` してすぐ `return` する形だけを検出します。アロー関数式やメソッドの本体は未対応です。
+- `prefer-single-boolean-return` は if/else 形と、else を省略して直後に `return true/false;` が続く形の両方を検出します。自動修正は if/else 形のみです。
+- `no-small-switch` / `no-nested-switch` はソーステキスト上の `case ...:` / `switch (` の出現回数を使うヒューリスティックです。文字列やコメントの中に偶然同じトークンが現れると誤検知・検知漏れの可能性が残ります。
 - 診断カテゴリは Biome 上 `plugin` です。ルールごとに severity を変える UI はまだありません。無効化したいルールは `plugins` 配列からその `.grit` を外してください。
 - パターンは構文マッチです。本家 ESLint 実装の全エッジケースはカバーしません。
 
