@@ -1,0 +1,13 @@
+engine biome(1.0)
+language js(typescript, jsx)
+
+JsIfStatement(
+	else_clause = JsElseClause(alternate = JsIfStatement() as $elseif)
+) as $if where {
+	not $elseif <: JsIfStatement(else_clause = JsElseClause()),
+	register_diagnostic(
+		span = $if,
+		message = "This if/else-if chain should end with an else clause so every path is handled explicitly.",
+		severity = "warn"
+	)
+}

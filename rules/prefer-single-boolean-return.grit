@@ -1,0 +1,63 @@
+engine biome(1.0)
+language js(typescript, jsx)
+
+or {
+	`if ($cond) {
+		return true;
+	} else {
+		return false;
+	}` as $stmt where {
+		register_diagnostic(
+			span = $stmt,
+			message = "Return the boolean expression directly instead of wrapping it in if/else.",
+			severity = "error",
+			fix_kind = "safe"
+		),
+		$stmt => `return $cond;`
+	},
+	`if ($cond) {
+		return false;
+	} else {
+		return true;
+	}` as $stmt where {
+		register_diagnostic(
+			span = $stmt,
+			message = "Return the negated boolean expression directly instead of wrapping it in if/else.",
+			severity = "error",
+			fix_kind = "safe"
+		),
+		$stmt => `return !$cond;`
+	},
+	`{
+		if ($cond) {
+			return true;
+		}
+		return false;
+	}` as $block where {
+		register_diagnostic(
+			span = $block,
+			message = "Return the boolean expression directly instead of wrapping it in if/else.",
+			severity = "error",
+			fix_kind = "safe"
+		),
+		$block => `{
+			return $cond;
+		}`
+	},
+	`{
+		if ($cond) {
+			return false;
+		}
+		return true;
+	}` as $block where {
+		register_diagnostic(
+			span = $block,
+			message = "Return the negated boolean expression directly instead of wrapping it in if/else.",
+			severity = "error",
+			fix_kind = "safe"
+		),
+		$block => `{
+			return !$cond;
+		}`
+	}
+}

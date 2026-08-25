@@ -1,0 +1,14 @@
+engine biome(1.0)
+language js(typescript, jsx)
+
+or {
+	`if ($cond) { $then } else if ($cond) { $else }` as $match,
+	`if ($c1) { $a } else if ($cond) { $b } else if ($cond) { $c }` as $match,
+	`if ($cond) $then else if ($cond) $else` as $match
+} where {
+	register_diagnostic(
+		span = $match,
+		message = "This branch has the same condition as an earlier branch in the same if/else-if chain, so it is unreachable.",
+		severity = "error"
+	)
+}

@@ -1,0 +1,97 @@
+engine biome(1.0)
+language js(typescript, jsx)
+
+or {
+	`$a && $a` as $match where {
+		register_diagnostic(
+			span = $match,
+			message = "Identical expressions on both sides of this operator are almost always a mistake.",
+			severity = "error"
+		)
+	},
+	`$a || $a` as $match where {
+		register_diagnostic(
+			span = $match,
+			message = "Identical expressions on both sides of this operator are almost always a mistake.",
+			severity = "error"
+		)
+	},
+	`$a ?? $a` as $match where {
+		register_diagnostic(
+			span = $match,
+			message = "Identical expressions on both sides of this operator are almost always a mistake.",
+			severity = "error"
+		)
+	},
+	`$a - $a` as $match where {
+		register_diagnostic(
+			span = $match,
+			message = "Identical expressions on both sides of this operator are almost always a mistake.",
+			severity = "error"
+		)
+	},
+	`$a / $a` as $match where {
+		register_diagnostic(
+			span = $match,
+			message = "Identical expressions on both sides of this operator are almost always a mistake.",
+			severity = "error"
+		)
+	},
+	`$a % $a` as $match where {
+		register_diagnostic(
+			span = $match,
+			message = "Identical expressions on both sides of this operator are almost always a mistake.",
+			severity = "error"
+		)
+	},
+	`$a ** $a` as $match where {
+		register_diagnostic(
+			span = $match,
+			message = "Identical expressions on both sides of this operator are almost always a mistake.",
+			severity = "error"
+		)
+	},
+	`$a & $a` as $match where {
+		register_diagnostic(
+			span = $match,
+			message = "Identical expressions on both sides of this operator are almost always a mistake.",
+			severity = "error"
+		)
+	},
+	`$a | $a` as $match where {
+		register_diagnostic(
+			span = $match,
+			message = "Identical expressions on both sides of this operator are almost always a mistake.",
+			severity = "error"
+		)
+	},
+	`$a ^ $a` as $match where {
+		register_diagnostic(
+			span = $match,
+			message = "Identical expressions on both sides of this operator are almost always a mistake.",
+			severity = "error"
+		)
+	},
+	`$a >> $a` as $match where {
+		register_diagnostic(
+			span = $match,
+			message = "Identical expressions on both sides of this operator are almost always a mistake.",
+			severity = "error"
+		)
+	},
+	`$a >>> $a` as $match where {
+		register_diagnostic(
+			span = $match,
+			message = "Identical expressions on both sides of this operator are almost always a mistake.",
+			severity = "error"
+		)
+	},
+	`$a << $a` as $match where {
+		not $a <: `1`,
+		register_diagnostic(
+			span = $match,
+			message = "Identical expressions on both sides of this operator are almost always a mistake.",
+			severity = "error"
+		)
+	}
+}

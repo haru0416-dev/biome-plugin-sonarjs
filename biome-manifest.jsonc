@@ -1,0 +1,19 @@
+{
+	"version": 1,
+	"rules": [
+		"./rules/no-all-duplicated-branches.grit",
+		"./rules/no-duplicated-branches.grit",
+		"./rules/no-identical-conditions.grit",
+		"./rules/no-identical-expressions.grit",
+		"./rules/elseif-without-else.grit",
+		"./rules/no-nested-switch.grit",
+		"./rules/no-nested-template-literals.grit",
+		"./rules/no-small-switch.grit",
+		"./rules/no-inverted-boolean-check.grit",
+		"./rules/no-redundant-boolean.grit",
+		"./rules/prefer-immediate-return.grit",
+		"./rules/prefer-single-boolean-return.grit",
+		"./rules/prefer-object-literal.grit",
+		"./rules/no-redundant-jump.grit"
+	]
+}

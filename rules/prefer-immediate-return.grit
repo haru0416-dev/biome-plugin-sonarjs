@@ -1,0 +1,13 @@
+engine biome(1.0)
+language js(typescript, jsx)
+
+`function $fn($...) {
+	const $name = $expr;
+	return $name;
+}` as $match where {
+	register_diagnostic(
+		span = $match,
+		message = "Return this expression directly instead of assigning it to a temporary variable.",
+		severity = "error"
+	)
+}

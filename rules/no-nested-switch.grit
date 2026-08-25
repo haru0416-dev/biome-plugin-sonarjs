@@ -1,0 +1,11 @@
+engine biome(1.0)
+language js(typescript, jsx)
+
+JsSwitchStatement() as $sw where {
+	$sw <: r"[\s\S]*\bswitch\b[\s\S]*\bswitch\b[\s\S]*",
+	register_diagnostic(
+		span = $sw,
+		message = "Do not nest switch statements. Extract the inner switch into a function or replace it with if/else.",
+		severity = "error"
+	)
+}

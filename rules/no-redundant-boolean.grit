@@ -1,0 +1,131 @@
+engine biome(1.0)
+language js(typescript, jsx)
+
+or {
+	`$expr == true` as $match where {
+		register_diagnostic(
+			span = $match,
+			message = "Remove this redundant boolean literal. The expression is already boolean.",
+			severity = "error",
+			fix_kind = "safe"
+		),
+		$match => `$expr`
+	},
+	`$expr === true` as $match where {
+		register_diagnostic(
+			span = $match,
+			message = "Remove this redundant boolean literal. The expression is already boolean.",
+			severity = "error",
+			fix_kind = "safe"
+		),
+		$match => `$expr`
+	},
+	`true == $expr` as $match where {
+		register_diagnostic(
+			span = $match,
+			message = "Remove this redundant boolean literal. The expression is already boolean.",
+			severity = "error",
+			fix_kind = "safe"
+		),
+		$match => `$expr`
+	},
+	`true === $expr` as $match where {
+		register_diagnostic(
+			span = $match,
+			message = "Remove this redundant boolean literal. The expression is already boolean.",
+			severity = "error",
+			fix_kind = "safe"
+		),
+		$match => `$expr`
+	},
+	`$expr == false` as $match where {
+		register_diagnostic(
+			span = $match,
+			message = "Remove this redundant boolean literal. Use a negation instead of comparing to false.",
+			severity = "error",
+			fix_kind = "safe"
+		),
+		$match => `!$expr`
+	},
+	`$expr === false` as $match where {
+		register_diagnostic(
+			span = $match,
+			message = "Remove this redundant boolean literal. Use a negation instead of comparing to false.",
+			severity = "error",
+			fix_kind = "safe"
+		),
+		$match => `!$expr`
+	},
+	`false == $expr` as $match where {
+		register_diagnostic(
+			span = $match,
+			message = "Remove this redundant boolean literal. Use a negation instead of comparing to false.",
+			severity = "error",
+			fix_kind = "safe"
+		),
+		$match => `!$expr`
+	},
+	`false === $expr` as $match where {
+		register_diagnostic(
+			span = $match,
+			message = "Remove this redundant boolean literal. Use a negation instead of comparing to false.",
+			severity = "error",
+			fix_kind = "safe"
+		),
+		$match => `!$expr`
+	},
+	`$expr || false` as $match where {
+		register_diagnostic(
+			span = $match,
+			message = "Remove this redundant boolean literal. `|| false` does not change the value.",
+			severity = "error",
+			fix_kind = "safe"
+		),
+		$match => `$expr`
+	},
+	`false || $expr` as $match where {
+		register_diagnostic(
+			span = $match,
+			message = "Remove this redundant boolean literal. `false ||` does not change the value.",
+			severity = "error",
+			fix_kind = "safe"
+		),
+		$match => `$expr`
+	},
+	`$expr && true` as $match where {
+		register_diagnostic(
+			span = $match,
+			message = "Remove this redundant boolean literal. `&& true` does not change the value.",
+			severity = "error",
+			fix_kind = "safe"
+		),
+		$match => `$expr`
+	},
+	`true && $expr` as $match where {
+		register_diagnostic(
+			span = $match,
+			message = "Remove this redundant boolean literal. `true &&` does not change the value.",
+			severity = "error",
+			fix_kind = "safe"
+		),
+		$match => `$expr`
+	},
+	`!false` as $match where {
+		register_diagnostic(
+			span = $match,
+			message = "Replace `!false` with `true`.",
+			severity = "error",
+			fix_kind = "safe"
+		),
+		$match => `true`
+	},
+	`!true` as $match where {
+		register_diagnostic(
+			span = $match,
+			message = "Replace `!true` with `false`.",
+			severity = "error",
+			fix_kind = "safe"
+		),
+		$match => `false`
+	}
+}

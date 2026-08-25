@@ -1,0 +1,55 @@
+{
+  "name": "biome-plugin-sonarjs",
+  "version": "0.1.0",
+  "description": "Biome 2.x GritQL plugin that ports eslint-plugin-sonarjs rules",
+  "type": "module",
+  "main": "index.js",
+  "bin": {
+    "biome-sonarjs": "./cli.js"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./presets/recommended": "./presets/recommended.json",
+    "./presets/recommended.json": "./presets/recommended.json"
+  },
+  "files": [
+    "rules/",
+    "presets/",
+    "index.js",
+    "cli.js",
+    "biome-manifest.jsonc",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test tests/rules.test.js",
+    "lint": "biome check ."
+  },
+  "keywords": [
+    "biome",
+    "linter",
+    "plugin",
+    "gritql",
+    "sonarjs",
+    "eslint-plugin-sonarjs"
+  ],
+  "author": "Haru",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "peerDependencies": {
+    "@biomejs/biome": ">=2.0.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.10"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/haru0416-dev/biome-plugin-sonarjs.git"
+  },
+  "bugs": {
+    "url": "https://github.com/haru0416-dev/biome-plugin-sonarjs/issues"
+  },
+  "homepage": "https://github.com/haru0416-dev/biome-plugin-sonarjs#readme"
+}

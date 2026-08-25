@@ -1,0 +1,46 @@
+engine biome(1.0)
+language js(typescript, jsx)
+
+or {
+	`if ($cond) { $body } else { $body }` as $match,
+	`if ($cond) $body else $body` as $match,
+	`$cond ? $body : $body` as $match,
+	`if ($c1) { $body } else if ($c2) { $body } else { $body }` as $match,
+	`if ($c1) { $body } else if ($c2) { $body } else if ($c3) { $body } else { $body }` as $match,
+	`switch ($disc) {
+		case $c1:
+			$body
+			break;
+		default:
+			$body
+	}` as $match,
+	`switch ($disc) {
+		case $c1:
+			$body
+			break;
+		case $c2:
+			$body
+			break;
+		default:
+			$body
+	}` as $match,
+	`switch ($disc) {
+		case $c1:
+			$body
+			break;
+		case $c2:
+			$body
+			break;
+		case $c3:
+			$body
+			break;
+		default:
+			$body
+	}` as $match
+} where {
+	register_diagnostic(
+		span = $match,
+		message = "This conditional has identical implementation in every branch. Either a copy-paste error was made, or the conditional is unnecessary.",
+		severity = "error"
+	)
+}

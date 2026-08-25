@@ -1,0 +1,11 @@
+engine biome(1.0)
+language js(typescript, jsx)
+
+JsTemplateElement() as $el where {
+	$el <: contains JsTemplateExpression() as $inner,
+	register_diagnostic(
+		span = $inner,
+		message = "Do not nest template literals. Extract the inner template into a variable first.",
+		severity = "error"
+	)
+}

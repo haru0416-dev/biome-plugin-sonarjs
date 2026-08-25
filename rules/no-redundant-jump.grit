@@ -1,0 +1,18 @@
+engine biome(1.0)
+language js(typescript, jsx)
+
+or {
+	JsForOfStatement() as $loop,
+	JsForInStatement() as $loop,
+	JsForStatement() as $loop,
+	JsWhileStatement() as $loop,
+	JsDoWhileStatement() as $loop
+} where {
+	$loop <: r"[\s\S]*\bcontinue;?\s*\}$",
+	$loop <: contains JsContinueStatement() as $jump,
+	register_diagnostic(
+		span = $jump,
+		message = "This continue is redundant because it is the last statement of the loop body.",
+		severity = "error"
+	)
+}

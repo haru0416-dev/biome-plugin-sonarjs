@@ -1,0 +1,11 @@
+engine biome(1.0)
+language js(typescript, jsx)
+
+`$name = {}` as $init where {
+	$program <: contains `$name.$prop = $val`,
+	register_diagnostic(
+		span = $init,
+		message = "Initialize this object with a literal instead of assigning properties to an empty object.",
+		severity = "error"
+	)
+}

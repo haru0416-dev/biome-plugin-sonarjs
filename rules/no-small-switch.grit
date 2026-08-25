@@ -1,0 +1,11 @@
+engine biome(1.0)
+language js(typescript, jsx)
+
+JsSwitchStatement() as $sw where {
+	not $sw <: r"[\s\S]*case[\s\S]*case[\s\S]*case[\s\S]*",
+	register_diagnostic(
+		span = $sw,
+		message = "A switch with fewer than 3 case clauses is harder to read than an if/else chain.",
+		severity = "error"
+	)
+}
